@@ -1,102 +1,70 @@
-# Warung Tujuh Beradik
+# Sistem Informasi Warung Tujuh Beradik
 
-Fondasi aplikasi kasir desktop Java untuk Warung Prasmanan Tujuh Beradik.
-Tahap 1 hanya menyiapkan project, model, database SQLite, utilitas, jendela kosong,
-dan pengujian awal. Fitur login, menu, transaksi, dan laporan dikerjakan pada tahap berikutnya.
+Aplikasi kasir desktop Java Swing untuk Warung Prasmanan Tujuh Beradik. Aplikasi mencatat menu, transaksi, pembayaran, riwayat, struk, dan laporan penjualan.
 
-## Prasyarat
+## Teknologi
 
-- JDK 17 atau lebih baru
-- Maven 3.9 atau lebih baru
+- Java 17 atau lebih baru
+- Java Swing dan class bawaan JDK
+- Maven
+- Java Serialization untuk satu file lokal `data/warung.dat`
+- JUnit 5 untuk pengujian
 
-## Menjalankan di Linux
+Tidak ada SQLite, FlatLaf, payment gateway, atau database server.
 
-1. Instal JDK dan Maven. Contoh Ubuntu/Debian:
+## Menjalankan
 
-```bash
-sudo apt update
-sudo apt install openjdk-17-jdk maven
-```
-
-2. Buka terminal di root project:
+Dari root proyek:
 
 ```bash
-cd /path/ke/Prasmana
-mvn clean package
+mvn clean test
 mvn exec:java
 ```
 
-Pada Linux Arch, gunakan `sudo pacman -S jdk17-openjdk maven`.
+Atau kompilasi langsung:
 
-## Menjalankan di Windows
-
-1. Instal JDK 17 atau lebih baru dan Maven 3.9 atau lebih baru.
-2. Pastikan perintah `java` dan `mvn` sudah masuk ke `PATH`.
-3. Buka PowerShell di root project, lalu jalankan:
-
-```powershell
-cd C:\path\ke\Prasmana
-mvn clean package
-mvn exec:java
+```bash
+mkdir -p out
+javac -d out $(find src -name "*.java")
+java -cp out warungtujuhberadik.Main
 ```
 
-Jika Maven belum dikenali, tutup dan buka kembali PowerShell setelah mengatur `PATH`.
+Jalankan dari root proyek agar lokasi `data/warung.dat` konsisten. Folder `data/` dan file data dibuat otomatis saat pertama kali aplikasi dijalankan. File tersebut diabaikan Git.
 
-## Build, test, dan menjalankan
+## Akun demo
 
-```text
-mvn clean package  # build project dan menjalankan test
-mvn test           # menjalankan test saja
-mvn exec:java      # menjalankan aplikasi Swing
-```
-
-Perintah `mvn exec:java` membuat `warung.db` di root project pada pemakaian pertama dan
-menampilkan jendela kosong **Warung Tujuh Beradik**. Docker tidak diperlukan karena aplikasi
-ini adalah aplikasi desktop Swing; jalankan langsung pada Windows atau Linux.
-
-Jika VS Code menampilkan error package atau dependency, buka folder root yang berisi `pom.xml`,
-bukan folder `src`. Setelah itu jalankan `mvn clean package` agar dependency Maven terunduh.
-Jika error masih muncul, gunakan perintah **Java: Clean Java Language Server Workspace** dari
-Command Palette lalu buka ulang project.
-
-## Menjalankan tanpa Maven (hanya untuk source tanpa dependency)
-
-Tahap ini membutuhkan SQLite dan FlatLaf, jadi cara utama tetap Maven. Perintah `javac` biasa
-belum cukup karena dependency berada di classpath Maven.
-
-## Struktur folder yang benar
-
-```text
-Prasmana/
-├── pom.xml
-└── src/
-    ├── main/java/warung/
-    └── test/java/warung/
-```
-
-Jangan membuka `src/main/java` sebagai root project. Maven otomatis menjadikan folder tersebut
-sebagai source root, sehingga deklarasi package tetap `package warung;`.
-
-## Akun demo awal
-
-| Username | Password | Peran |
+| Peran | Username | Password |
 |---|---|---|
-| `admin` | `admin123` | ADMIN |
-| `kasir` | `kasir123` | KASIR |
+| Admin/Pemilik | `admin` | `admin123` |
+| Kasir | `kasir` | `kasir123` |
 
-Password pada database disimpan sebagai hash SHA-256 dengan salt, bukan teks biasa.
-Akun dan menu tersebut hanya data demo.
+Akun dan harga menu tersebut hanya data demo. Ganti atau hapus data demo sebelum pemakaian nyata.
 
-## Pembagian tahap untuk tiga orang
+## Fitur
 
-1. Anggota 1: fondasi project, model, utilitas, dan database.
-2. Anggota 2: DAO/service, login, pengelolaan menu, dan transaksi.
-3. Anggota 3: tampilan Swing, riwayat, laporan, pengujian integrasi, dan perapian.
+- Login dengan password PBKDF2 dan pembatasan peran.
+- Admin: dashboard, kelola menu, transaksi, riwayat, dan laporan harian/bulanan.
+- Kasir: daftar menu tersedia, transaksi, dan riwayat transaksi mereka sendiri.
+- Keranjang dengan penggabungan menu yang sama, validasi pembayaran tunai, dan konfirmasi QRIS/e-wallet.
+- Penyimpanan transaksi, detail snapshot nama/harga, pembayaran, dan struk monospaced 40 karakter.
+- Laporan hanya menghitung transaksi berstatus selesai serta menampilkan menu terlaris yang seri.
+- Penyimpanan atomik melalui file sementara sebelum mengganti `data/warung.dat`.
 
-## Asumsi dan batasan tahap ini
+## Batasan versi ini
 
-- Tahap ini mengikuti `AGENT_GUIDE_Warung_Tujuh_Beradik.md` dan memakai SQLite.
-- Nilai uang disimpan sebagai integer rupiah.
-- Tabel `biaya` dibuat sesuai skema guide, tetapi fitur biaya belum dikerjakan.
-- JFrame masih kosong; belum ada login, CRUD menu, transaksi, laporan, atau export.
-- SQLite digunakan sebagai file lokal satu komputer sesuai rancangan tahap awal.
+Aplikasi tidak menyediakan pemesanan mandiri pelanggan, aplikasi web/mobile, integrasi payment gateway, pembatalan transaksi tersimpan, biaya/laba-rugi, atau database relasional. Fitur tersebut memerlukan perubahan kebutuhan terlebih dahulu.
+
+## Struktur utama
+
+```text
+src/main/java/warungtujuhberadik/
+├── Main.java
+├── config/       Konfigurasi, DataAwal
+├── model/        Model domain dan model laporan
+├── repository/   DataRepository, FileDataRepository
+├── service/      Auth, menu, transaksi, laporan, struk
+├── ui/           Frame dan panel Swing
+└── util/         Format Rupiah, generator ID, password
+```
+
+UI hanya memanggil service. Service memvalidasi aturan bisnis dan menggunakan repository untuk menyimpan data.

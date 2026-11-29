@@ -1,5 +1,5 @@
 target/
-warung.db
+data/
 *.class
 .idea/
 .vscode/
