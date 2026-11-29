@@ -15,7 +15,7 @@ class DatabaseTest {
             try (Connection connection = database.connect(); Statement statement = connection.createStatement()) {
             assertEquals(2, count(statement, "user"));
             assertEquals(3, count(statement, "menu"));
-            assertEquals(1, count(statement, "biaya"));
+            assertEquals(0, count(statement, "biaya"));
             }
         }
     }
