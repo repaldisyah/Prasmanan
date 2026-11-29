@@ -62,7 +62,7 @@ Warna netral berikut hanya berfungsi membantu keterbacaan dan pemisahan bidang. 
 
 - Gunakan **putih** sebagai warna permukaan dominan.
 - Gunakan **merah cabai `#A83226`** untuk tombol utama seperti `Simpan Transaksi`, `Login`, dan aksi utama lainnya. Teks tombol berwarna putih.
-- Gunakan **cokelat `#79513A`** untuk sidebar dengan teks putih. Jangan gunakan cokelat untuk seluruh area konten.
+- Gunakan **cokelat `#79513A`** sebagai aksen sidebar. Bila memakai gambar latar bernuansa hangat, beri lapisan krem tipis dan gunakan tombol navigasi krem dengan teks cokelat gelap agar tetap bersih dan terbaca. Jangan gunakan cokelat untuk seluruh area konten.
 - Gunakan **kuning `#E9B949`** sebagai highlight dengan teks gelap/cokelat agar tetap terbaca. Hindari teks putih kecil di atas kuning.
 - Gunakan **hijau `#527A3B`** untuk status sukses/tersedia. Jangan menjadikannya warna tombol utama secara bersamaan dengan merah.
 - Gunakan **oranye `#D98236`** untuk peringatan atau tindakan sekunder yang perlu perhatian.

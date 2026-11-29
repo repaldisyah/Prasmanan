@@ -36,12 +36,13 @@ public final class LoginFrame extends JFrame {
                       LaporanService laporan, StrukService struk) {
         this.auth = auth; this.menu = menu; this.transaksi = transaksi; this.laporan = laporan; this.struk = struk;
         setTitle(Konfigurasi.NAMA_APLIKASI); setDefaultCloseOperation(EXIT_ON_CLOSE); setSize(520, 390); setLocationRelativeTo(null);
+        Gaya.input(username); Gaya.input(password);
         LatarGambarPanel root = new LatarGambarPanel(Konfigurasi.GAMBAR_SAKURA, Konfigurasi.LATAR, new java.awt.Color(255, 255, 255, 185));
         root.setLayout(new BorderLayout(12, 12)); root.setBorder(BorderFactory.createEmptyBorder(35, 55, 35, 55));
         JLabel judul = Gaya.judul("WARUNG TUJUH BERADIK"); judul.setHorizontalAlignment(JLabel.CENTER); root.add(judul, BorderLayout.NORTH);
         JPanel form = new JPanel(new GridBagLayout()); form.setOpaque(true); form.setBackground(new java.awt.Color(255, 255, 255, 225)); form.setBorder(BorderFactory.createEmptyBorder(12, 16, 12, 16)); GridBagConstraints c = new GridBagConstraints(); c.insets = new Insets(8, 5, 8, 5); c.fill = GridBagConstraints.HORIZONTAL;
         c.gridx = 0; c.gridy = 0; form.add(new JLabel("Username"), c); c.gridy++; form.add(username, c); c.gridy++; form.add(new JLabel("Password"), c); c.gridy++; form.add(password, c);
-        c.gridy++; JButton masuk = Gaya.utama("Masuk"); form.add(masuk, c); c.gridy++; pesan.setForeground(Konfigurasi.MERAH); form.add(pesan, c);
+        c.gridy++; JButton masuk = Gaya.utama("Masuk"); form.add(masuk, c); c.gridy++; pesan.setForeground(Konfigurasi.MERAH_CABAI); form.add(pesan, c);
         root.add(form, BorderLayout.CENTER); setContentPane(root);
         masuk.addActionListener(e -> login()); password.addActionListener(e -> login()); getRootPane().setDefaultButton(masuk);
     }

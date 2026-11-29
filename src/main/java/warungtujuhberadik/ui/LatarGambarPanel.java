@@ -12,14 +12,20 @@ import javax.imageio.ImageIO;
 import javax.swing.JPanel;
 
 /** Panel dekoratif dengan fallback warna saat aset gambar tidak tersedia. */
-final class LatarGambarPanel extends JPanel {
+class LatarGambarPanel extends JPanel {
     private final BufferedImage gambar;
     private final Color fallback;
     private final Color lapisan;
+    private final boolean bagianAtas;
 
     LatarGambarPanel(Path lokasi, Color fallback, Color lapisan) {
+        this(lokasi, fallback, lapisan, false);
+    }
+
+    LatarGambarPanel(Path lokasi, Color fallback, Color lapisan, boolean bagianAtas) {
         this.fallback = fallback;
         this.lapisan = lapisan;
+        this.bagianAtas = bagianAtas;
         this.gambar = baca(lokasi);
         setOpaque(true);
         setBackground(fallback);
@@ -36,10 +42,21 @@ final class LatarGambarPanel extends JPanel {
                 return;
             }
             g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-            double skala = Math.max((double) getWidth() / gambar.getWidth(), (double) getHeight() / gambar.getHeight());
-            int lebar = (int) Math.ceil(gambar.getWidth() * skala);
-            int tinggi = (int) Math.ceil(gambar.getHeight() * skala);
-            g.drawImage(gambar, (getWidth() - lebar) / 2, (getHeight() - tinggi) / 2, lebar, tinggi, null);
+            if (bagianAtas) {
+                int tinggiSumber = Math.max(1, gambar.getHeight() * 28 / 100);
+                double skala = Math.max((double) getWidth() / gambar.getWidth(),
+                        (double) getHeight() / tinggiSumber);
+                int lebar = (int) Math.ceil(gambar.getWidth() * skala);
+                int tinggi = (int) Math.ceil(tinggiSumber * skala);
+                int kiri = (getWidth() - lebar) / 2;
+                g.drawImage(gambar, kiri, 0, kiri + lebar, tinggi,
+                        0, 0, gambar.getWidth(), tinggiSumber, null);
+            } else {
+                double skala = Math.max((double) getWidth() / gambar.getWidth(), (double) getHeight() / gambar.getHeight());
+                int lebar = (int) Math.ceil(gambar.getWidth() * skala);
+                int tinggi = (int) Math.ceil(gambar.getHeight() * skala);
+                g.drawImage(gambar, (getWidth() - lebar) / 2, (getHeight() - tinggi) / 2, lebar, tinggi, null);
+            }
             g.setColor(lapisan);
             g.fillRect(0, 0, getWidth(), getHeight());
         } finally {
